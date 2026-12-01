@@ -55,7 +55,7 @@ a {
 
 /* Banner de Prévia */
 .preview-banner {
-  background: linear-gradient(90deg, var(--coffee), var(--caramel), var(--coffee));
+  background: linear-gradient(90deg, var(--caramel), var(--gold), var(--caramel));
   color: var(--espresso);
   font-size: 0.8rem;
   font-weight: 700;
@@ -384,6 +384,18 @@ a {
   color: rgba(246, 231, 209, 0.8);
 }
 
+/* Legenda "Imagem ilustrativa" */
+.img-note {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  color: var(--cream);
+  background: rgba(42, 28, 22, 0.7);
+  border-radius: 999px;
+}
+
 /* Seções Gerais */
 .section {
   padding: 88px 0;
@@ -410,7 +422,7 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--caramel);
+  color: var(--coffee);
   margin-bottom: 10px;
 }
 
@@ -674,6 +686,19 @@ a {
 
 .gallery-item:hover img {
   transform: scale(1.06);
+}
+
+/* Espaço reservado para as fotos da galeria */
+.gallery-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--cream);
+  background: linear-gradient(145deg, var(--coffee), var(--caramel));
 }
 
 .gallery-overlay {

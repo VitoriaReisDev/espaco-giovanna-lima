@@ -38,8 +38,6 @@ filterBtns.forEach((btn) => {
 // 3. Seleção Rápida de Serviço -> Simulador de WhatsApp
 const serviceSelect = document.getElementById('serviceSelect');
 const clientName = document.getElementById('clientName');
-const preferredDay = document.getElementById('preferredDay');
-const preferredPeriod = document.getElementById('preferredPeriod');
 const whatsappMessagePreview = document.getElementById('whatsappMessagePreview');
 const bookingForm = document.getElementById('bookingForm');
 
@@ -48,10 +46,8 @@ function updateWhatsappPreview() {
 
   const name = clientName && clientName.value.trim() ? clientName.value.trim() : 'uma cliente';
   const service = serviceSelect ? serviceSelect.value : 'Atendimento';
-  const day = preferredDay ? preferredDay.value : 'um dia da semana';
-  const period = preferredPeriod ? preferredPeriod.value : 'horário a combinar';
 
-  whatsappMessagePreview.textContent = `Olá, Giovanna! Tudo bem? Aqui é ${name}. Vi o site do Espaço Giovanna Lima e gostaria de verificar disponibilidade para *${service}* na *${day}* no período da *${period}*.`;
+  whatsappMessagePreview.textContent = `Olá, Giovanna! Tudo bem? Aqui é ${name}. Vi o site do Espaço Giovanna Lima e gostaria de agendar *${service}*. Quais horários você tem disponíveis?`;
 }
 
 document.querySelectorAll('.btn-select-service').forEach((btn) => {
@@ -77,7 +73,7 @@ document.querySelectorAll('.btn-select-service').forEach((btn) => {
   });
 });
 
-[clientName, serviceSelect, preferredDay, preferredPeriod].forEach((el) => {
+[clientName, serviceSelect].forEach((el) => {
   if (el) {
     el.addEventListener('input', updateWhatsappPreview);
     el.addEventListener('change', updateWhatsappPreview);
@@ -133,7 +129,7 @@ function checkSalonStatus() {
   }
 
   if (heroText) {
-    heroText.textContent = isOpen ? `Aberto agora • Hoje até ${todayHours[1]}h` : 'Atendimento com hora marcada';
+    heroText.textContent = isOpen ? `Aberto agora • Hoje até ${todayHours[1]}h` : 'Fechado no momento';
   }
 
   if (heroWrap) {
